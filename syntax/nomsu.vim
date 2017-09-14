@@ -13,7 +13,7 @@ syn sync minlines=100
 
 " Regular strings
 "
-syn region nomsuInterp matchgroup=nomsuInterpDelim start=/#{/ end=/}/ contained
+syn region nomsuInterp matchgroup=nomsuInterpDelim start=/\\/ end=/\\/ contained
 \                       contains=@nomsuAll
 hi def link nomsuInterpDelim PreProc
 syn region nomsuOneLineComment start=/#/ end=/$/
@@ -24,15 +24,18 @@ hi def link nomsuComment Comment
 syn region nomsuString1 start=/"/ skip=/\\\\\|\\"/ end=/"/
 hi def link nomsuString1 String
 
-syn match nomsuStringLineStart /^[ \t]*|/ contained
+syn match nomsuStringLineStart /\(^[ \t]*\|"\.\."\s*\)\@<=|/ contained
 hi def link nomsuStringLineStart Delimiter
 syn match nomsuStringTrailingSpace /[ \t]*$/ contained
 hi nomsuStringTrailingSpace ctermbg=Magenta
 
 
-syn region nomsuString2 start=/"\.\."\s*$\n\(\s*\n\)*\z(\s\+\)\S/ skip=/^\%(\z1\S\|^\s*$\)/ end=/^\z1\@!.*/me=s-1
+syn region nomsuLongString2 start=/"\.\."\s*|/ end=/$/
 \           contains=nomsuInterp,nomsuStringLineStart,nomsuStringTrailingSpace
-hi def link nomsuString2 String
+hi def link nomsuLongString2 String
+syn region nomsuLongString start=/"\.\.".*$\n\(\s*\n\)*\z(\s\+\)\S/ skip=/^\%(\z1\S\|^\s*$\)/ end=/^\z1\@!.*/me=s-1
+\           contains=nomsuInterp,nomsuStringLineStart,nomsuStringTrailingSpace
+hi def link nomsuLongString String
 
 syn match nomsuVar /\v\%[a-zA-Z0-9_'+*/^&$@#-]*/
 hi def link nomsuVar Identifier
@@ -59,8 +62,8 @@ hi def link nomsuThunk Structure
 syn match nomsuToken /\v(\%)@<!\%[a-zA-Z_'+*/^&$@#-][a-zA-Z0-9_'+*/^&$@#-]*/
 hi def link nomsuToken Function
 
-syn cluster nomsuAll contains=nomsuString1,nomsuString2,nomsuComment,nomsuVar,nomsuNumber,
-\                             nomsuComma,nomsuThunk,nomsuIndentor,nomsuToken
+syn cluster nomsuAll contains=nomsuString1,nomsuLongString,nomsuLongString2,nomsuComment,
+\                             nomsuVar,nomsuNumber,nomsuComma,nomsuThunk,nomsuIndentor,nomsuToken
 
 if !exists('b:current_syntax')
   let b:current_syntax = 'nomsu'
