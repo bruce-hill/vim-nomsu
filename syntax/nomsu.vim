@@ -14,36 +14,37 @@ hi def link nomsuInterpDelim PreProc
 syn region nomsuOneLineComment start=/#\(\.\.\)\@!/ end=/$/
 hi nomsuOneLineComment ctermfg=DarkBlue
 hi def link nomsuOneLineComment Comment
-syn region nomsuComment start=/\(\n\z(\s*\)[^\n]*\)\@<=#\.\./ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
+syn region nomsuComment start=/\(^\z(\s*\)[^\n]*\)\@<=#\.\./ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
 hi nomsuComment ctermfg=DarkBlue
 hi def link nomsuComment Comment
-
-
-syn region nomsuShortString start=/\("\.\.\)\@<!"\(\.\."\)\@!/ skip=/\\\\\|\\"/ end=/"/
-hi nomsuShortString ctermfg=Magenta
-hi def link nomsuShortString String
 
 
 syn match nomsuLongStringStart /"\.\."/ contains=nomsuIndentor contained
 hi nomsuLongStringStart ctermfg=Yellow
 syn match nomsuStringPipe /|/ contained
 hi nomsuStringPipe ctermfg=DarkGray
+syn match nomsuStringBackslash /\\\\/ contained
+hi nomsuStringBackslash ctermbg=Black ctermfg=Blue
+syn match nomsuStringEscapedQuote /\\"/ contained
+hi nomsuStringEscapedQuote ctermbg=Black ctermfg=Blue
 hi def link nomsuStringPipe Special
-syn region nomsuInterp matchgroup=nomsuInterpDelim start=/\\/ end=/\\/ contained
+syn region nomsuInterp matchgroup=nomsuInterpDelim start=/\\(/ end=/)/ contained
 \                       contains=@nomsuAll
-syn region nomsuLongStringValue start=/\(|\)\@<=/ end=/\(\n\)\@=/ contained
-\           contains=nomsuInterp
+syn region nomsuLongStringValue start=/\(|\)\@<=/ end=/$/ contained
+\           contains=nomsuInterp,nomsuStringBackslash
 hi nomsuLongStringValue ctermbg=Black ctermfg=Gray
 hi def link nomsuLongStringValue String
-syn region nomsuLongStringFirstLine start=/\("\.\."\s*\)\@<=|/ end=/$/ contained
-\           contains=nomsuStringPipe,nomsuLongStringValue
-syn region nomsuLongStringLine start=/^\s\+|/ end=/$/ contained
+syn region nomsuLongStringLine start=/^\s\+|/ end=/\n/ contained
 \           contains=nomsuStringPipe,nomsuLongStringValue
 syn region nomsuLongString start=/\(^\z(\s*\)[^\n]*\)\@<="\.\."/ skip=/^\s*$/ end=/^\(\z1\s\)\@!/
-\           contains=nomsuLongStringStart,nomsuOneLineComment,nomsuComment,nomsuLongStringLine,nomsuLongStringFirstLine
+\           contains=nomsuLongStringStart,nomsuOneLineComment,nomsuComment,nomsuLongStringLine
 
+syn region nomsuString start=/\("\.\.\)\@<!"\(\.\."\)\@!/ skip=/\\\\\|\\"/ end=/$\|"/
+\                       contains=nomsuInterp,nomsuStringBackslash,nomsuStringEscapedQuote
+hi nomsuString ctermbg=Black ctermfg=Gray
+hi def link nomsuString String
 
-syn match nomsuVar /\v\%[a-zA-Z0-9`~!@^&*_+=|<>?'-][a-zA-Z0-9`~!@^&*_+=|<>?-]*/
+syn match nomsuVar /%\([a-zA-Z0-9`~!@^&*_+=|<>?-]*\)\?/
 hi nomsuVar ctermfg=Cyan
 hi def link nomsuVar Identifier
 
@@ -56,11 +57,11 @@ syn match nomsuNumber /-\?\d\+\(\.\(\d\+\)\?\)\?/
 syn match nomsuNumber /-\?\.\d\+/
 hi def link nomsuNumber Number
 
-syn match nomsuIndentor /\.\./
-hi def link nomsuIndentor Special
-hi nomsuIndentor ctermfg=DarkGray
+syn match nomsuDotDot /\.\./
+hi def link nomsuDotDot Special
+hi nomsuDotDot ctermfg=DarkGray
 
-syn match nomsuDelim /[,()\[\]]/
+syn match nomsuDelim /[,;()\[\]]/
 hi nomsuDelim ctermfg=Yellow
 hi def link nomsuDelim Delimiter
 
@@ -68,8 +69,8 @@ syn match nomsuThunk /:/
 hi nomsuThunk ctermfg=Yellow
 hi def link nomsuThunk Structure
 
-syn cluster nomsuAll contains=nomsuShortString,nomsuLongString,nomsuComment,nomsuOneLineComment,
-\                             nomsuVar,nomsuNumber,nomsuDelim,nomsuThunk,nomsuIndentor,nomsuWord
+syn cluster nomsuAll contains=nomsuString,nomsuLongString,nomsuComment,nomsuOneLineComment,
+\                             nomsuVar,nomsuNumber,nomsuDelim,nomsuThunk,nomsuDotDot,nomsuWord
 
 if !exists('b:current_syntax')
   let b:current_syntax = 'nomsu'
