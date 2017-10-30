@@ -45,7 +45,7 @@ syn region nomsuString start=/\("\.\.\)\@<!"\(\.\."\)\@!/ skip=/\\\\\|\\"/ end=/
 hi nomsuString ctermbg=Black ctermfg=Gray
 hi def link nomsuString String
 
-syn match nomsuVar /%\([a-zA-Z0-9_]*\|[`$~!@^&*_+=|<>?-]*\)\?/
+syn match nomsuVar /%[a-zA-Z0-9_]*/
 hi nomsuVar ctermfg=Cyan
 hi def link nomsuVar Identifier
 
