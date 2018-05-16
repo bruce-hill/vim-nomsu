@@ -24,9 +24,9 @@ function! GetNomsuIndent()
   let previous = getline(previousNum)
   let ind = indent(previousNum)
 
-  if previous =~ ':\s*\($\|#\)' || previous =~ '(\.\.)\s*\($\|#\)'
+  if previous =~ '{\.\.}\s*\($\|#\)' || previous =~ '(\.\.)\s*\($\|#\)'
 \ || previous =~ '\[\.\.\]\s*\($\|#\)' || previous =~ '"\.\."\s*\($\|#\)'
-\ || previous =~ '#\.\..*$'
+\ || previous =~ '#$'
     let ind += &tabstop
   endif
 
