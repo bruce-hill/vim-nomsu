@@ -10,46 +10,54 @@ endif
 " Highlight long strings.
 syn sync minlines=100
 
-hi def link nomsuInterpDelim PreProc
+"hi def link nomsuInterpDelim PreProc
+hi nomsuInterpDelim ctermfg=Gray
 syn region nomsuOneLineComment start=/#/ end=/$/
 hi nomsuOneLineComment ctermfg=DarkBlue
 hi def link nomsuOneLineComment Comment
-syn region nomsuComment start=/\(^\z(\s*\)[^\n]*\)\@<=#/ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
+syn region nomsuComment start=/\(^\z(\s*\)\)\@<=#/ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
 hi nomsuComment ctermfg=DarkBlue
 hi def link nomsuComment Comment
 
-
-syn region nomsuList start=/\[/ end=/$\|\]/ contains=@nomsuAll,nomsuComma nextgroup=nomsuIndex
+syn region nomsuList start=/\[/ end=/\]/ contains=@nomsuAll,nomsuComma nextgroup=nomsuIndex
 hi nomsuList ctermfg=Blue
 
-syn region nomsuDict start=/{/ end=/$\|}/ contains=nomsuColon,nomsuComma,@nomsuAll nextgroup=nomsuIndex
+syn region nomsuDict start=/{/ end=/}/ contains=nomsuColon,nomsuComma,@nomsuAll nextgroup=nomsuIndex
 hi nomsuDict ctermfg=Green
 
-syn region nomsuParenGroup start=/(/ end=/$\|)/ contains=@nomsuAll nextgroup=nomsuIndex
+syn region nomsuParenGroup start=/(/ end=/)/ contains=@nomsuAll nextgroup=nomsuIndex
 hi nomsuParenGroup ctermfg=Yellow
 
 syn match nomsuLongTextStart /"\.\."/ contains=nomsuDotDot contained
 hi def link nomsuLongTextStart String
-syn match nomsuTextBackslash /\\\\/ contained
-hi nomsuTextBackslash ctermfg=Blue
-syn match nomsuTextEscapedQuote /\\"/ contained
-hi nomsuTextEscapedQuote ctermfg=Blue
-syn match nomsuInterp /\\\([%[{"(]\)\@=/ nextgroup=nomsuVar,nomsuText,nomsuList,nomsuDict,nomsuParenGroup contained
+syn match nomsuTextBackslash /\\\(\\\)\@=/ nextgroup=nomsuTextEscapedBackslash contained
+hi nomsuTextBackslash ctermfg=Gray
+syn match nomsuTextEscapedChar /\(\x\{1,3}\|x\x\{1,2}\|.\)/ contained
+hi nomsuTextEscapedChar ctermfg=Magenta cterm=reverse
+syn match nomsuTextEscapedBackslash /./ contained
+hi nomsuTextEscapedBackslash ctermfg=Magenta cterm=reverse
+syn match nomsuTextEscape /\\/ nextgroup=nomsuTextEscapedChar contained
+hi nomsuTextEscape ctermfg=Gray
+syn match nomsuInterp /\\\([%[{(]\)\@=/ nextgroup=nomsuVar,nomsuList,nomsuDict,nomsuParenGroup contained
 hi nomsuInterp ctermfg=Gray
-syn region nomsuInterpDotDot matchgroup=nomsuInterpDelim start=/\\$/ end=/\.\./ contained
+syn region nomsuInterpDotDot matchgroup=nomsuInterpDelim start=/\\\s*$/ end=/\.\./ contained
+hi nomsuInterpDotDot ctermfg=Gray
+syn region nomsuIndentedInterp matchgroup=nomsuInterpDelim start=/\\\((\.\.)\|:\|\[\.\.\]\|{\.\.}\)\s*\(\n\(\s*\n\)*\z(\s*\)\)\@=/
+\            end=/\n\(\z1\)\@!\s*\.\./ contained contains=@nomsuAll
+hi nomsuIndentedInterp ctermfg=Gray
 syn region nomsuLongTextValue start=/^/ end=/$/ contained
-\           contains=nomsuInterp,nomsuInterpDotDot,nomsuTextBackslash
+\           contains=nomsuIndentedInterp,nomsuInterp,nomsuInterpDotDot,nomsuTextBackslash
 hi def link nomsuLongTextValue String
-syn region nomsuLongText start=/\(^\z(\s*\)[^\n]*\)\@<="\.\."/ skip=/^\s*$/ end=/^\(\z1\s\)\@!/
+syn region nomsuLongText start=/\(^\z(\s*\)[^\n]*\)\@<="\.\."/ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
 \           contains=nomsuLongTextStart,nomsuLongTextValue
 
-syn region nomsuText start=/\("\.\.\)\@<!"\(\.\."\)\@!/ skip=/\\\\\|\\"/ end=/$\|"/ nextgroup=nomsuIndex
-\                       contains=nomsuInterp,nomsuTextBackslash,nomsuTextEscapedQuote
+syn region nomsuText start=/"\(\.\."\s*$\)\@!/ skip=/\\./ end=/"/ nextgroup=nomsuIndex
+\                       contains=nomsuInterp,nomsuTextEscape
 hi def link nomsuText String
 syn match nomsuTextWord /\([a-zA-Z_]\|[^\x00-\xff]\)\([a-zA-Z0-9_]\|[^\x00-\xff]\)*/ contained nextgroup=nomsuIndex
 hi def link nomsuTextWord String
 
-syn match nomsuVar /%\([a-zA-Z0-9_]\|[^\x00-\xff]\)*/ nextgroup=nomsuIndex
+syn match nomsuVar /%\(\([a-zA-Z0-9_-]\|[^\x00-\xff]\)\+\([a-zA-Z0-9_-]\|[^\x00-\xff]\)*\)\?/ nextgroup=nomsuIndex
 hi nomsuVar ctermfg=Cyan
 hi def link nomsuVar Identifier
 
