@@ -71,8 +71,7 @@ syn match nomsuOpWord ;\v[`$~!@^&*_+=|<>?'/-]+;
 hi def link nomsuOpWord Function
 hi nomsuOpWord ctermfg=LightYellow
 
-syn match nomsuNumber /-\?\d\+\(\.\(\d\+\)\?\)\?/ nextgroup=nomsuIndex
-syn match nomsuNumber /-\?\.\d\+/ nextgroup=nomsuIndex
+syn match nomsuNumber /-\?\(0x\x\+\|\d\+\(\.\(\d\+\)\?\)\?\|\.\d\+\)/ nextgroup=nomsuIndex
 hi def link nomsuNumber Number
 
 syn match nomsuDotDot /\.\./
