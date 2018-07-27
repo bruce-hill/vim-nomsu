@@ -11,5 +11,6 @@ setlocal formatoptions-=t
 setlocal iskeyword+=%
 setlocal cpoptions+=M
 setlocal foldmethod=indent
+normal zR
 
 let b:undo_ftplugin = "setlocal formatoptions<"
