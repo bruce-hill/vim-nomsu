@@ -13,4 +13,6 @@ setlocal cpoptions+=M
 setlocal foldmethod=indent
 normal zR
 
-let b:undo_ftplugin = "setlocal formatoptions<"
+command! NomsuHideTests :g/^\s*test:$/exe "normal! jzc"
+
+let b:undo_ftplugin = "setlocal formatoptions< iskeyword< cpoptions< foldmethod<"
