@@ -11,7 +11,7 @@ setlocal formatoptions-=t
 setlocal iskeyword+=%
 setlocal cpoptions+=M
 setlocal foldmethod=indent
-setlocal formatprg=nomsu tools/autoformat.nom -
+setlocal formatprg=nomsu\ tools/autoformat.nom\ -
 normal zR
 
 command! NomsuHideTests :g/^\s*test:$/exe "normal! jzc"
