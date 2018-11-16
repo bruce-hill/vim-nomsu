@@ -22,13 +22,14 @@ hi def link nomsuComment Comment
 syn region nomsuList start=/\[/ end=/\]/ contains=@nomsuAll,nomsuComma nextgroup=nomsuIndex
 hi nomsuList ctermfg=Blue
 
-syn region nomsuDict start=/{/ end=/}/ contains=nomsuColon,nomsuComma,@nomsuAll nextgroup=nomsuIndex
+syn region nomsuDict start=/{/ end=/}/ contains=nomsuDictWordKey,nomsuComma,@nomsuAll nextgroup=nomsuIndex
 hi nomsuDict ctermfg=Green
 
 syn region nomsuParenGroup start=/(/ end=/)/ contains=@nomsuAll nextgroup=nomsuIndex
 hi nomsuParenGroup ctermfg=Yellow
 
-syn match nomsuLongTextStart /"\.\."/ contains=nomsuDotDot contained
+syn match nomsuLongTextStart /"\\$/ contained
+"hi nomsuLongTextStart ctermfg=Green
 hi def link nomsuLongTextStart String
 syn match nomsuTextBackslash /\\\(\\\)\@=/ nextgroup=nomsuTextEscapedBackslash contained
 hi nomsuTextBackslash ctermfg=Gray
@@ -48,10 +49,10 @@ hi nomsuIndentedInterp ctermfg=Gray
 syn region nomsuLongTextValue start=/^/ end=/$/ contained
 \           contains=nomsuIndentedInterp,nomsuInterp,nomsuInterpDotDot,nomsuTextBackslash
 hi def link nomsuLongTextValue String
-syn region nomsuLongText start=/\(^\z(\s*\)[^\n]*\)\@<="\.\."/ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
+syn region nomsuLongText start=/\(^\z(\s*\)[^\n]*\)\@<="\\$/ skip=/\n\s*$/ end=/\n\(\z1\s\)\@!/
 \           contains=nomsuLongTextStart,nomsuLongTextValue
 
-syn region nomsuText start=/"\(\.\."\s*$\)\@!/ skip=/\\./ end=/"/ nextgroup=nomsuIndex
+syn region nomsuText start=/"\(\\$\)\@!/ skip=/\\./ end=/"/ nextgroup=nomsuIndex
 \                       contains=nomsuInterp,nomsuTextEscape
 hi def link nomsuText String
 syn match nomsuTextWord /\([a-zA-Z_]\|[^\x00-\xff]\)\([a-zA-Z0-9_]\|[^\x00-\xff]\)*/ contained nextgroup=nomsuIndex
@@ -85,6 +86,9 @@ hi def link nomsuComma Delimiter
 syn match nomsuColon /:/
 hi nomsuColon ctermfg=Yellow
 hi def link nomsuColon Delimiter
+
+syn region nomsuDictWordKey start=/\(\([a-zA-Z_]\|[^\x00-\xff]\)\([a-zA-Z0-9_]\|[^\x00-\xff]\)*:\)\@=/ end=/:/
+\                     contains=nomsuColon,nomsuTextWord
 
 syn match nomsuSemicolon /;/
 hi nomsuSemicolon ctermfg=Blue
