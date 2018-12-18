@@ -8,7 +8,7 @@ endif
 let b:did_ftplugin = 1
 
 setlocal formatoptions-=t
-setlocal iskeyword+=%
+setlocal iskeyword+=$
 setlocal cpoptions+=M
 setlocal foldmethod=indent
 setlocal formatprg=nomsu\ tools/autoformat.nom\ -

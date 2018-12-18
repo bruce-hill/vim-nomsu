@@ -10,7 +10,7 @@ let b:did_indent = 1
 
 setlocal autoindent
 setlocal indentexpr=GetNomsuIndent()
-setlocal indentkeys+=.
+setlocal indentkeys+=0],0"
 
 " Only define the function once.
 if exists("*GetNomsuIndent")
@@ -24,13 +24,11 @@ function! GetNomsuIndent()
   let previous = getline(previousNum)
   let ind = indent(previousNum)
 
-  if previous =~ '{\.\.}\s*\($\|#\)' || previous =~ '(\.\.)\s*\($\|#\)' || previous =~ ':\s*\($\|#\)'
-\ || previous =~ '\[\.\.\]\s*\($\|#\)' || previous =~ '"\.\."\s*\($\|#\)'
-\ || previous =~ '#$'
+  if previous =~ '[{[(:"]\s*$' && previous !~ '^\s*#' "|| previous =~ '^\s*#'
     let ind += &tabstop
   endif
 
-  if line =~ '^\s*\.\.$'
+  if line =~ '^\s*[\])}]'
     let ind -= &tabstop
   endif
 
