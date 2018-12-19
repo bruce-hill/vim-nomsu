@@ -11,7 +11,7 @@ setlocal formatoptions-=t
 setlocal iskeyword+=$
 setlocal cpoptions+=M
 setlocal foldmethod=indent
-setlocal formatprg=nomsu\ tools/autoformat.nom\ -
+setlocal formatprg=nomsu\ -t\ format\ -
 setlocal expandtab
 setlocal tabstop=4
 setlocal shiftwidth=0
