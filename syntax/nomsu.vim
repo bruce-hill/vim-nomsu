@@ -15,9 +15,6 @@ hi nomsuInterpDelim ctermfg=Gray
 "syn region nomsuOneLineComment start=/#/ end=/$/
 "hi nomsuOneLineComment ctermfg=DarkBlue
 "hi def link nomsuOneLineComment Comment
-syn region nomsuComment start=/\%(^\z(\s*\)\)\@<=#/ skip=/\n\s*$/ end=/\n\%(\z1\s\)\@!/
-hi nomsuComment ctermfg=DarkBlue
-hi def link nomsuComment Comment
 
 syn region nomsuList start=/\[/ end=/\]/ contains=@nomsuAll
 hi nomsuList ctermfg=Blue
@@ -70,14 +67,14 @@ hi nomsuVarParens ctermfg=LightCyan
 syn match nomsuWord /\%([a-zA-Z_]\|[^\x00-\xff]\)\%([a-zA-Z0-9_]\|[^\x00-\xff]\)*/
 hi def link nomsuWord Function
 hi nomsuWord ctermfg=White
-syn match nomsuOpWord ;[`~!@^&*_+=<>?'/-]\+\|\%(^\s*\)\@<!#;
+syn match nomsuOpWord ;[`~!|%#@^&*_+=<>?'/-]\+\|\%(^\s*\)\@<!#;
 hi def link nomsuOpWord Function
 hi nomsuOpWord ctermfg=LightYellow
 
 syn match nomsuVarWord /\%([a-zA-Z_]\|[^\x00-\xff]\)\%([a-zA-Z0-9_]\|[^\x00-\xff]\)*/ contained
 hi def link nomsuVarWord Function
 hi nomsuVarWord ctermfg=LightCyan
-syn match nomsuVarOpWord ;[`~!@^&*_+=<>?'/-]\+\|\%(^\s*\)\@<!#; contained
+syn match nomsuVarOpWord ;[`~!|%#@^&*_+=<>?'/-]\+\|\%(^\s*\)\@<!#; contained
 hi def link nomsuVarOpWord Function
 hi nomsuVarOpWord ctermfg=LightCyan
 
@@ -111,6 +108,10 @@ hi def link nomsuColon Delimiter
 syn match nomsuSemicolon /;/
 hi nomsuSemicolon ctermfg=Blue
 hi def link nomsuSemicolon Delimiter
+
+syn region nomsuComment start=/\%(^\z(\s*\)\)\@<=#/ skip=/\n\s*$/ end=/\n\%(\z1\s\)\@!/
+hi nomsuComment ctermfg=DarkBlue
+hi def link nomsuComment Comment
 
 syn cluster nomsuExpr contains=nomsuParenGroup,nomsuText,nomsuIndentedText,nomsuVar,
             \nomsuActionVar,nomsuNumber,nomsuDict,nomsuList,nomsuIndentedBlock

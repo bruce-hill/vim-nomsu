@@ -10,7 +10,7 @@ let b:did_indent = 1
 
 setlocal autoindent
 setlocal indentexpr=GetNomsuIndent()
-setlocal indentkeys+=0],0),1)
+setlocal indentkeys+=0],0),1),1.
 
 " Only define the function once.
 if exists("*GetNomsuIndent")
@@ -30,7 +30,7 @@ function! GetNomsuIndent()
   endif
 
   " TODO: dedent to matching parens, don't just dedent once
-  if line =~ '^\s*\%([\])}]\|")\)'
+  if line =~ '^\s*\%([\])}]\|")\|\.\.\)'
     "let ind -= &tabstop
     return current_ind - &tabstop
   endif
