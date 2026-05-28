@@ -1,4 +1,4 @@
-This is a vim syntax plugin for the [Nomsu programming language](https://nomsu.org).
+This is a vim syntax plugin for the [Nomsu programming language](https://nomsu.bruce-hill.com).
 I recommend using [vim-plug](https://github.com/junegunn/vim-plug) to install it:
 
 ```
